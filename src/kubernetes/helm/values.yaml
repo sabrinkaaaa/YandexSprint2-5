@@ -2,11 +2,13 @@
 global:
   namespace: cinemaabyss
   domain: cinemaabyss.example.com
+  kafkaBroker: "kafka:9092"
+
 
 # Image pull secrets
 imagePullSecrets:
   name: dockerconfigjson
-  dockerconfigjson: ewoJImF1dGhzIjogewoJCSJnaGNyLmlvIjogewoJCQkiYXV0aCI6
+  dockerconfigjson: ""
 # Database configuration
 database:
   host: postgres

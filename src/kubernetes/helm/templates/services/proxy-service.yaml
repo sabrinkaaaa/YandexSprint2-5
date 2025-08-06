@@ -22,6 +22,10 @@ spec:
       labels:
         app: proxy-service
     spec:
+{{- if .Values.imagePullSecrets.name }}
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecrets.name }}
+{{- end }}
       containers:
         - name: proxy-service
           image: "{{ .Values.proxyService.image.repository }}:{{ .Values.proxyService.image.tag }}"
@@ -46,10 +50,6 @@ spec:
               value: "{{ .Values.config.moviesMigrationPercent | default "100" }}"
           resources:
 {{ toYaml .Values.proxyService.resources | indent 12 }}
-      {{- if .Values.imagePullSecrets.name }}
-      imagePullSecrets:
-        - name: {{ .Values.imagePullSecrets.name }}
-      {{- end }}
 
 ---
 apiVersion: v1
